@@ -1,0 +1,30 @@
+name: assemble-room
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/assemble-room.yml"]
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify room.json
+        run: |
+          set -euo pipefail
+          : > room.json
+          for f in .room-parts/part-*.b64; do
+            base64 -d "$f" >> room.json
+          done
+          echo "516df16a51f4fbede84aadd6bd757284924208ab8c4de60f75667d8a12772037  room.json" | sha256sum -c -
+          test "$(stat -c %s room.json)" = "53741819"
+      - name: Commit room.json and remove temporary parts
+        run: |
+          set -euo pipefail
+          git config user.name "Bejoke"
+          git config user.email "95572549+Bejoke@users.noreply.github.com"
+          git add room.json
+          git rm -r --quiet .room-parts .github/workflows/assemble-room.yml
+          git commit -m "Add room.json (cleaned full room transcript, sha256 verified); remove temporary upload parts"
+          git push
