@@ -1,0 +1,9 @@
+# Ignore state.json files in stages
+stage-1/state.json
+stage-2/state.json
+stage-3/state.json
+stage-4/state.json
+*.tmp
+*.bak
+# Ignore Python cache
+__pycache__/

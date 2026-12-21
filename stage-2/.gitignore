@@ -1,0 +1,4 @@
+# Ignore state.json and tmp files
+state.json
+*.tmp
+*.bak

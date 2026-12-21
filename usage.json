@@ -1,0 +1,30 @@
+{
+  "note": "Final, locked 20 Dec 2026. Seats run on goose, which harness usage does not read (guide: report model/time/spend in FACTORY.md). Token counts are not measured and are not invented here.",
+  "run_window_wib": "2026-12-15 to 2026-12-20 (with repeated host-restart pauses)",
+  "seats": [
+    {
+      "fallback": "nvidia/nemotron-3.5-lightning-30b-a3b, thinkingmachines/inkling-2-small",
+      "harness": "goose",
+      "model": "mistralai/mistral-large-4-1t-a52b",
+      "provider": "NVIDIA hosted, free tier",
+      "seat": "planner",
+      "spend_usd": 0
+    },
+    {
+      "fallback": "thinkingmachines/inkling-2-small",
+      "harness": "goose",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "provider": "NVIDIA hosted, free tier",
+      "seat": "builder",
+      "spend_usd": 0
+    },
+    {
+      "harness": "goose",
+      "model": "thinkingmachines/inkling-2-small",
+      "provider": "NVIDIA hosted, free tier",
+      "seat": "checker",
+      "spend_usd": 0
+    }
+  ],
+  "tokens": null
+}
